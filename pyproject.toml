@@ -1,0 +1,27 @@
+# Formatting, lint, and test settings for kms_pq_hpke.py.
+
+[tool.black]
+line-length = 76
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 76
+target-version = "py310"
+
+[tool.ruff.lint]
+# Also check line length; black doesn't wrap docstrings or comments.
+# PEP 8 limits comments and docstrings to 72 characters (W505).
+extend-select = ["E501", "W505"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.per-file-ignores]
+# The blog shows only kms_pq_hpke.py. black formats the tests at 76
+# columns too, but their docstrings, comments, and hand-aligned CLI calls
+# (fmt: skip) may run longer.
+"tests/*" = ["E501", "W505"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

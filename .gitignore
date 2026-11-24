@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Local test files that could hold plaintext or keys
+*.hpke
+*.pem
+message.txt
+decrypted.txt
+info.txt
